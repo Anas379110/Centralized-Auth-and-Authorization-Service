@@ -1,7 +1,7 @@
 # Centralized Authentication & Authorization Microservice
 **Centralized Authentication & Authorization Microservice** · Category: Backend
 
-> Private client work — the source code is not public.
+> The source code is not published in this repository.
 
 ## Project Overview
 Standalone authentication service with RBAC and ABAC and an OAuth2 PKCE flow.

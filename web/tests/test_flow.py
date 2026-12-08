@@ -120,3 +120,10 @@ def test_bruteforce_lockout_and_audit():
 
 def test_health():
     assert c.get("/health").json()["status"] == "ok"
+
+
+def test_landing_page_has_og_tags():
+    r = c.get("/")
+    assert r.status_code == 200 and "text/html" in r.headers["content-type"]
+    assert 'property="og:title"' in r.text and 'property="og:image"' in r.text
+    assert "/docs" in r.text

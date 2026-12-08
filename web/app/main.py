@@ -4,6 +4,7 @@ import html
 import json
 import os
 import secrets
+from pathlib import Path
 from urllib.parse import urlencode
 
 import jwt
@@ -51,6 +52,11 @@ def get_tenant(db: Session, slug: str) -> Tenant:
 def permissions_for(db: Session, tenant_id: int, role: str) -> list[str]:
     rows = db.scalars(select(RolePermission.permission).where(RolePermission.tenant_id == tenant_id, RolePermission.role == role)).all()
     return sorted(set(rows))
+
+
+@app.get("/", response_class=HTMLResponse, include_in_schema=False)
+def landing():
+    return (Path(__file__).parent / "static" / "landing.html").read_text(encoding="utf-8")
 
 
 @app.get("/health")

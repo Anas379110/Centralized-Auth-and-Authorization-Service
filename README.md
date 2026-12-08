@@ -26,6 +26,7 @@ pip install -r requirements.txt -r requirements-dev.txt
 python -m pytest -q tests          # 10 tests, SQLite by default
 ADMIN_TOKEN=change-me uvicorn app.main:app --port 8000
 ```
+`web/main.py` is a small launcher that re-exports the ASGI app for hosts that run `uvicorn main:app` (the SnapDeploy zip deploy uses it).
 Set `DATABASE_URL` for PostgreSQL (`postgresql://...`). Docker: `docker build -t auth-service web && docker run -p 8000:8000 -e ADMIN_TOKEN=... -e DATABASE_URL=... auth-service`.
 
 ## Tests and CI
